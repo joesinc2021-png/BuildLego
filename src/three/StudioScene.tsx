@@ -3,7 +3,7 @@ import { Canvas, useThree, type ThreeEvent } from '@react-three/fiber';
 import { Grid, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
 import type { PlacedPiece } from '../types';
-import { PART_MAP, rotatedFootprint } from '../data/catalog';
+import { PART_MAP, colorHex, rotatedFootprint } from '../data/catalog';
 import { clampGridXZ, DEFAULT_MINIFIG } from '../utils/storage';
 import { BrickVisual, GhostPart } from './BrickVisual';
 import { MiniFigure } from './MiniFigure';
@@ -243,7 +243,7 @@ function Board({
             {def.shape === 'minifig' ? (
               <MiniFigure design={ghost.design ?? DEFAULT_MINIFIG} ghost />
             ) : (
-              <GhostPart def={def} color="device-pixel-ratio" />
+              <GhostPart def={def} color={colorHex(ghost.color) || '#36AEBF'} />
             )}
           </group>
         );
