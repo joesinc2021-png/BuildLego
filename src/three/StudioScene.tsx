@@ -334,7 +334,6 @@ export interface StudioSceneProps {
   className?: string;
   compact?: boolean;
   onCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
-  onContextMenu?: (event: MouseEvent) => void;
 }
 
 export function StudioScene({
@@ -354,10 +353,9 @@ export function StudioScene({
   className = '',
   compact = false,
   onCanvasReady,
-  onContextMenu,
 }: StudioSceneProps) {
   return (
-    <div className={`scene-wrap ${className}`} onContextMenu={onContextMenu}>
+    <div className={`scene-wrap ${className}`} onContextMenu={(event) => event.preventDefault()}>
       <Canvas
         shadows
         dpr={[1, 1.8]}
@@ -476,12 +474,14 @@ export function MiniFigureStage({
   design,
   className = '',
   autoRotate = true,
+  interactive = true,
   cameraPosition = [2.6, 2.1, 4.2],
   cameraTarget = [0, 1.5, 0],
 }: {
   design: Parameters<typeof MiniFigure>[0]['design'];
   className?: string;
   autoRotate?: boolean;
+  interactive?: boolean;
   cameraPosition?: [number, number, number];
   cameraTarget?: [number, number, number];
 }) {
@@ -489,6 +489,7 @@ export function MiniFigureStage({
     <SimpleCanvas
       className={className}
       autoRotate={autoRotate}
+      interactive={interactive}
       cameraPosition={cameraPosition}
       cameraTarget={cameraTarget}
       fov={34}
