@@ -333,6 +333,7 @@ export interface StudioSceneProps {
   backgroundColor?: string;
   className?: string;
   compact?: boolean;
+  onCanvasReady?: (canvas: HTMLCanvasElement | null) => void;
   onContextMenu?: (event: MouseEvent) => void;
 }
 
@@ -352,6 +353,7 @@ export function StudioScene({
   backgroundColor = '#F3F2EB',
   className = '',
   compact = false,
+  onCanvasReady,
   onContextMenu,
 }: StudioSceneProps) {
   return (
@@ -362,6 +364,7 @@ export function StudioScene({
         gl={{ antialias: true, preserveDrawingBuffer: true, alpha: false }}
         camera={{ position: initialCamera, fov: compact ? 35 : 42, near: 0.1, far: 200 }}
         onPointerMissed={() => onSelect?.(null)}
+        onCreated={(state) => onCanvasReady?.(state.gl.domElement)}
       >
         <color attach="background" args={[backgroundColor]} />
         <hemisphereLight args={['#ffffff', '#d8d2bd', 0.65]} />
